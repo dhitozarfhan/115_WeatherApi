@@ -122,4 +122,18 @@
       <p>Latitude: -</p>
     </div>
 
-   
+    <footer>Data dari WeatherAPI.com</footer>
+  </div>
+
+  <script>
+    $("#cekBtn").click(function () {
+      const lokasi = $("#lokasiInput").val();
+      if (!lokasi) {
+        alert("Masukkan nama kota terlebih dahulu!");
+        return;
+      }
+
+      const apiKey = "795b36927d784d7e8fa63932250810";
+      const urlapi = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${lokasi}&aqi=no`;
+
+      
