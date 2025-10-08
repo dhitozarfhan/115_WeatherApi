@@ -136,4 +136,25 @@
       const apiKey = "795b36927d784d7e8fa63932250810";
       const urlapi = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${lokasi}&aqi=no`;
 
-      
+      $.ajax({
+        url: urlapi,
+        method: "GET",
+        success: function (data) {
+          $("#hasil").addClass("show").html(`
+            <div class="icon">☀️</div>
+            <p><strong>Negara:</strong> ${data.location.country}</p>
+            <p><strong>Provinsi:</strong> ${data.location.region}</p>
+            <p><strong>Kecamatan:</strong> ${data.location.name}</p>
+            <p><strong>Suhu:</strong> ${data.current.temp_c} °C</p>
+            <p><strong>Longitude:</strong> ${data.location.lon}</p>
+            <p><strong>Latitude:</strong> ${data.location.lat}</p>
+          `);
+        },
+        error: function () {
+          alert("❌ Data tidak ditemukan! Periksa kembali nama kota.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
